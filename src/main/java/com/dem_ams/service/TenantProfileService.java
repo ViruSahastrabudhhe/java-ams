@@ -1,9 +1,10 @@
 package com.dem_ams.service;
 
-import com.dem_ams.domain.dto.TenantProfileRequest;
-import com.dem_ams.domain.exception.ResourceNotFoundException;
-import com.dem_ams.domain.model.*;
-import com.dem_ams.repository.PaymentRepository;
+import com.dem_ams.dto.TenantProfileRequest;
+import com.dem_ams.exception.ResourceNotFoundException;
+import com.dem_ams.model.CustomUserDetails;
+import com.dem_ams.model.TenantProfile;
+import com.dem_ams.model.UserModel;
 import com.dem_ams.repository.TenantProfileRepository;
 import com.dem_ams.repository.UserModelRepository;
 import org.springframework.data.domain.*;

@@ -1,6 +1,6 @@
 package com.dem_ams.batch;
 
-import com.dem_ams.domain.model.Lease;
+import com.dem_ams.model.Lease;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.batch.core.BatchStatus;

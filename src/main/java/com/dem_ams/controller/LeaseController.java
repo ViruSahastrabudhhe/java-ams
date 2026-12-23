@@ -1,10 +1,10 @@
 package com.dem_ams.controller;
 
-import com.dem_ams.domain.dto.LeaseRequest;
-import com.dem_ams.domain.dto.LeaseResponse;
-import com.dem_ams.domain.model.CustomUserDetails;
-import com.dem_ams.domain.model.Lease;
-import com.dem_ams.domain.model.assembler.LeaseModelAssembler;
+import com.dem_ams.dto.LeaseRequest;
+import com.dem_ams.dto.LeaseResponse;
+import com.dem_ams.model.CustomUserDetails;
+import com.dem_ams.model.Lease;
+import com.dem_ams.assembler.LeaseModelAssembler;
 import com.dem_ams.service.LeaseService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

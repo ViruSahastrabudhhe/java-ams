@@ -1,9 +1,9 @@
 package com.dem_ams.config;
 
-import com.dem_ams.domain.model.Permission;
-import com.dem_ams.domain.model.CustomUserDetails;
-import com.dem_ams.domain.model.Role;
-import com.dem_ams.domain.model.UserModel;
+import com.dem_ams.model.Permission;
+import com.dem_ams.model.CustomUserDetails;
+import com.dem_ams.model.Role;
+import com.dem_ams.model.UserModel;
 import com.dem_ams.repository.UserModelRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.GrantedAuthority;

@@ -1,14 +1,12 @@
 package com.dem_ams.repository;
 
-import com.dem_ams.domain.model.Role;
-import org.springframework.data.jpa.repository.JpaRepository;
+import com.dem_ams.model.Role;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
-import java.util.Set;
 
 @Repository
 public interface RoleRepository extends CrudRepository<Role,Long> {

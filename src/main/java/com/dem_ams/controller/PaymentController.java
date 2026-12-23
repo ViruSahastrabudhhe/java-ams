@@ -1,10 +1,10 @@
 package com.dem_ams.controller;
 
-import com.dem_ams.domain.model.assembler.PaymentModelAssembler;
-import com.dem_ams.domain.dto.PaymentRequest;
-import com.dem_ams.domain.dto.PaymentResponse;
-import com.dem_ams.domain.model.CustomUserDetails;
-import com.dem_ams.domain.model.Payment;
+import com.dem_ams.assembler.PaymentModelAssembler;
+import com.dem_ams.dto.PaymentRequest;
+import com.dem_ams.dto.PaymentResponse;
+import com.dem_ams.model.CustomUserDetails;
+import com.dem_ams.model.Payment;
 import com.dem_ams.service.PaymentService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

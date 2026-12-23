@@ -21,6 +21,8 @@ public class DemAmsApplication {
 			- Filtering and field selection
 			- Database indexing
 			- API versioning
+			- RFC 9457 ProblemDetail errors
+			- Stateless AUTH via OAuth or JWT
 
 		TODO: Features ordered by priority
 			- Request form validation with Hibernate Validation

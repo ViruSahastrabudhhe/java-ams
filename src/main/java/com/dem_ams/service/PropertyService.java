@@ -1,10 +1,10 @@
 package com.dem_ams.service;
 
-import com.dem_ams.domain.dto.PropertyRequest;
-import com.dem_ams.domain.exception.ResourceNotFoundException;
-import com.dem_ams.domain.model.CustomUserDetails;
-import com.dem_ams.domain.model.LandlordProfile;
-import com.dem_ams.domain.model.Property;
+import com.dem_ams.dto.PropertyRequest;
+import com.dem_ams.exception.ResourceNotFoundException;
+import com.dem_ams.model.CustomUserDetails;
+import com.dem_ams.model.LandlordProfile;
+import com.dem_ams.model.Property;
 import com.dem_ams.repository.LandlordProfileRepository;
 import com.dem_ams.repository.PropertyRepository;
 import com.dem_ams.repository.UserModelRepository;

@@ -1,6 +1,6 @@
 package com.dem_ams.repository;
 
-import com.dem_ams.domain.model.Payment;
+import com.dem_ams.model.Payment;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.jpa.repository.JpaRepository;

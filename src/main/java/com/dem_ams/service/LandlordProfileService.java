@@ -1,10 +1,10 @@
 package com.dem_ams.service;
 
-import com.dem_ams.domain.dto.LandlordProfileRequest;
-import com.dem_ams.domain.exception.ResourceNotFoundException;
-import com.dem_ams.domain.model.CustomUserDetails;
-import com.dem_ams.domain.model.LandlordProfile;
-import com.dem_ams.domain.model.UserModel;
+import com.dem_ams.dto.LandlordProfileRequest;
+import com.dem_ams.exception.ResourceNotFoundException;
+import com.dem_ams.model.CustomUserDetails;
+import com.dem_ams.model.LandlordProfile;
+import com.dem_ams.model.UserModel;
 import com.dem_ams.repository.LandlordProfileRepository;
 import com.dem_ams.repository.UserModelRepository;
 import org.springframework.data.domain.Page;

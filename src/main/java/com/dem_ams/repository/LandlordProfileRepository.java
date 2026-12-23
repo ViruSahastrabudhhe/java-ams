@@ -1,6 +1,6 @@
 package com.dem_ams.repository;
 
-import com.dem_ams.domain.model.LandlordProfile;
+import com.dem_ams.model.LandlordProfile;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;

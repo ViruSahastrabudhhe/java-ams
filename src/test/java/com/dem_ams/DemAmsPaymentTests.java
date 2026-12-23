@@ -1,8 +1,8 @@
 package com.dem_ams;
 
-import com.dem_ams.domain.dto.PaymentRequest;
-import com.dem_ams.domain.dto.PaymentResponse;
-import com.dem_ams.domain.model.Payment;
+import com.dem_ams.dto.PaymentRequest;
+import com.dem_ams.dto.PaymentResponse;
+import com.dem_ams.model.Payment;
 import com.dem_ams.repository.PaymentRepository;
 import com.jayway.jsonpath.DocumentContext;
 import com.jayway.jsonpath.JsonPath;
@@ -20,7 +20,6 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.client.EntityExchangeResult;
 import org.springframework.test.web.servlet.client.RestTestClient;
 
-import java.util.Optional;
 import java.util.logging.Logger;
 
 import static org.assertj.core.api.Assertions.assertThat;

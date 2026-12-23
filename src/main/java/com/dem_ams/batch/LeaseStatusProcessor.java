@@ -1,7 +1,7 @@
 package com.dem_ams.batch;
 
-import com.dem_ams.domain.model.Lease;
-import com.dem_ams.domain.model.enums.LeaseStatus;
+import com.dem_ams.model.Lease;
+import com.dem_ams.enums.LeaseStatus;
 import com.dem_ams.repository.LeaseRepository;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;

@@ -1,10 +1,10 @@
 package com.dem_ams.controller;
 
-import com.dem_ams.domain.dto.LandlordProfileResponse;
-import com.dem_ams.domain.dto.LandlordProfileRequest;
-import com.dem_ams.domain.model.CustomUserDetails;
-import com.dem_ams.domain.model.LandlordProfile;
-import com.dem_ams.domain.model.assembler.LandlordProfileModelAssembler;
+import com.dem_ams.dto.LandlordProfileResponse;
+import com.dem_ams.dto.LandlordProfileRequest;
+import com.dem_ams.model.CustomUserDetails;
+import com.dem_ams.model.LandlordProfile;
+import com.dem_ams.assembler.LandlordProfileModelAssembler;
 import com.dem_ams.service.LandlordProfileService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

@@ -1,13 +1,14 @@
 package com.dem_ams.config;
 
 import com.dem_ams.constant.ApplicationConstants;
-import com.dem_ams.domain.exception.ResourceNotFoundException;
-import com.dem_ams.domain.model.*;
-import com.dem_ams.domain.model.enums.BillingType;
-import com.dem_ams.domain.model.enums.LeaseStatus;
-import com.dem_ams.domain.model.enums.UnitStatus;
-import com.dem_ams.domain.model.enums.UnitType;
+import com.dem_ams.enums.UnitStatus;
+import com.dem_ams.enums.UnitType;
+import com.dem_ams.model.*;
+import com.dem_ams.enums.BillingType;
+import com.dem_ams.enums.LeaseStatus;
 import com.dem_ams.repository.*;
+import com.dem_ams.unit.ResidentialUnit;
+import com.dem_ams.unit.Unit;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
@@ -44,7 +45,6 @@ public class DataSeeder implements CommandLineRunner {
     private List<Invoice> invoices;
     private List<Property> properties;
     private List<Lease> leases;
-    private List<Unit> units;
     private List<ResidentialUnit> residentialUnits;
 
     public DataSeeder(
@@ -97,7 +97,6 @@ public class DataSeeder implements CommandLineRunner {
         seedLandlordUserAccounts();
         seedLandlordProfiles();
         seedProperties();
-        seedUnits();
         seedResidentialUnits();
         seedLeases();
         seedTenantProfiles();
@@ -218,30 +217,25 @@ public class DataSeeder implements CommandLineRunner {
         );
     }
 
-    private void seedUnits() {
-        units = List.of(
-                createUnitHelper(properties.get(0), UnitType.RESIDENTIAL, 25.0, UnitStatus.OCCUPIED),
-                createUnitHelper(properties.get(0), UnitType.RESIDENTIAL, 25.0, UnitStatus.OCCUPIED),
-                createUnitHelper(properties.get(1), UnitType.RESIDENTIAL, 25.0, UnitStatus.OCCUPIED)
-        );
-    }
-
     private void seedResidentialUnits() {
         residentialUnits = List.of(
-                createResidentialUnitHelper(units.get(0), "1A", 1, 2, 1),
-                createResidentialUnitHelper(units.get(1), "1B", 1, 2, 1),
-                createResidentialUnitHelper(units.get(2), "1C", 1, 2, 1)
+                createResidentialUnitHelper(properties.get(0), UnitType.RESIDENTIAL, "1A", 0,
+                        85.00, UnitStatus.OCCUPIED, 1, 2),
+                createResidentialUnitHelper(properties.get(0), UnitType.RESIDENTIAL, "1B", 0,
+                        85.00, UnitStatus.OCCUPIED, 1, 2),
+                createResidentialUnitHelper(properties.get(1), UnitType.RESIDENTIAL, "3A", 2,
+                        85.00, UnitStatus.OCCUPIED, 1, 2)
         );
     }
 
     private void seedLeases() {
         leases = List.of(
                 createLeaseHelper(
-                        units.get(0), LocalDate.of(2026, 6, 1), LocalDate.of(2026, 12, 1),
-                        units.get(0).getProperty().getBillingType(), units.get(0).getProperty().getPropertyValue(), 4500.00, LeaseStatus.DRAFT),
+                        residentialUnits.get(0), LocalDate.of(2026, 6, 1), LocalDate.of(2026, 12, 1),
+                        residentialUnits.get(0).getProperty().getBillingType(), residentialUnits.get(0).getProperty().getPropertyValue(), 4500.00, LeaseStatus.DRAFT),
                 createLeaseHelper(
-                        units.get(1), LocalDate.of(2026, 6, 1), LocalDate.of(2026, 12, 1),
-                        units.get(1).getProperty().getBillingType(), units.get(1).getProperty().getPropertyValue(), 5500.00, LeaseStatus.DRAFT)
+                        residentialUnits.get(1), LocalDate.of(2026, 6, 1), LocalDate.of(2026, 12, 1),
+                        residentialUnits.get(1).getProperty().getBillingType(), residentialUnits.get(1).getProperty().getPropertyValue(), 5500.00, LeaseStatus.DRAFT)
         );
     }
 
@@ -323,22 +317,16 @@ public class DataSeeder implements CommandLineRunner {
         return propertyRepository.saveAndFlush(property);
     }
 
-    private Unit createUnitHelper(
-            Property property, UnitType unitType, Double squareMeters, UnitStatus status
-    ) {
-        Unit unit = new Unit();
-        unit.setProperty(property);
-        unit.setUnitType(unitType);
-        unit.setSquareMeters(squareMeters);
-        unit.setStatus(status);
-        return unitRepository.saveAndFlush(unit);
-    }
 
     private ResidentialUnit createResidentialUnitHelper(
-            Unit unit, String unitNumber, Integer floor, Integer bedroomQuantity, Integer bathroomQuantity
+            Property property, UnitType unitType, String unitNumber, Integer floor,
+            Double squareMeters, UnitStatus status, Integer bedroomQuantity, Integer bathroomQuantity
     ) {
         ResidentialUnit residentialUnit = new ResidentialUnit();
-        residentialUnit.setUnit(unit);
+        residentialUnit.setProperty(property);
+        residentialUnit.setUnitType(unitType);
+        residentialUnit.setSquareMeters(squareMeters);
+        residentialUnit.setStatus(status);
         residentialUnit.setUnitNumber(unitNumber);
         residentialUnit.setFloor(floor);
         residentialUnit.setBedroomQuantity(bedroomQuantity);

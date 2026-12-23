@@ -1,11 +1,22 @@
 package com.dem_ams.service;
 
-import com.dem_ams.domain.dto.*;
-import com.dem_ams.domain.exception.ResourceNotFoundException;
-import com.dem_ams.domain.model.*;
-import com.dem_ams.domain.model.enums.UnitType;
+import com.dem_ams.exception.ResourceNotFoundException;
+import com.dem_ams.dto.CommercialUnitDetails;
+import com.dem_ams.dto.IUnitDetails;
+import com.dem_ams.dto.ResidentialUnitDetails;
+import com.dem_ams.dto.UnitRequest;
+import com.dem_ams.model.CustomUserDetails;
+import com.dem_ams.model.Property;
+import com.dem_ams.enums.UnitType;
 import com.dem_ams.repository.ResidentialUnitRepository;
 import com.dem_ams.repository.UnitRepository;
+import com.dem_ams.unit.CommercialUnit;
+import com.dem_ams.unit.ResidentialUnit;
+import com.dem_ams.unit.Unit;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -58,37 +69,64 @@ public class UnitService {
         };
     }
 
+    public Page<Unit> getUnitsForUser(Pageable pageable, CustomUserDetails principal, String type) {
+        UnitType unitType = UnitType.valueOf(type.toUpperCase());
+
+        if (principal.isLandlord()) {
+            return getUnitsByLandlordProfileUserId(principal.getUser().getId(), pageable);
+        }
+
+        return getAllUnits(pageable);
+    }
+
+    // TODO: could implement a factory for sorts?
+    private Page<Unit> getAllUnits(Pageable pageable) {
+        return unitRepository.findAll(
+                PageRequest.of(
+                        pageable.getPageNumber(),
+                        pageable.getPageSize(),
+                        pageable.getSortOr(Sort.by(Sort.Direction.ASC, "createdAt"))
+                ));
+    }
+
+    private Page<Unit> getUnitsByLandlordProfileUserId(Long landlordProfileUserId, Pageable pageable) {
+        return unitRepository.findAllByLandlordProfileUserId(landlordProfileUserId,
+                PageRequest.of(
+                        pageable.getPageNumber(),
+                        pageable.getPageSize(),
+                        pageable.getSortOr(Sort.by(Sort.Direction.ASC, "createdAt"))
+                ));
+    }
+
     @Transactional
     public Unit createUnit(UnitRequest unitRequest, Long landlordProfileUserId) {
         Property property = propertyService.getPropertyByIdAndLandlordProfileUserId(unitRequest.propertyId(), landlordProfileUserId);
-        Unit unitToCreate = new Unit();
-        return toUnit(unitToCreate, unitRequest, property);
+        return toUnit(unitRequest, property);
     }
 
     @Transactional
     public void updateUnit(Unit unitToUpdate, UnitRequest unitRequest, Long landlordProfileUserId) {
         Property property = propertyService.getPropertyByIdAndLandlordProfileUserId(unitRequest.propertyId(), landlordProfileUserId);
-        toUnit(unitToUpdate, unitRequest, property);
+        toUnit(unitRequest, property);
     }
 
     @Transactional
     public void deleteUnitById(Long id) { unitRepository.deleteById(id); }
 
-    private Unit toUnit(Unit unit, UnitRequest unitRequest, Property property) {
+    private Unit toUnit(UnitRequest unitRequest, Property property) {
         if (unitRequest.unitType().equals(UnitType.RESIDENTIAL)) {
             ResidentialUnit residentialUnit = createResidentialUnit(unitRequest);
             ResidentialUnitDetails residentialUnitDetails = ResidentialUnitDetails.from(residentialUnit);
-            residentialUnit.setUnit(unit);
-            unit.setResidentialUnit(residentialUnit);
-            unit.setProperty(property);
-            unit.setUnitType(unitRequest.unitType());
-            unit.setBaseRent(unitRequest.baseRent());
-            unit.setSquareMeters(unitRequest.squareMeters());
-            unit.setCurrency(unitRequest.currency());
-            unit.setStatus(unitRequest.status());
-            unit.setUnitDetails(residentialUnitDetails);
+            residentialUnit.setProperty(property);
+            residentialUnit.setUnitType(unitRequest.unitType());
+            residentialUnit.setBaseRent(unitRequest.baseRent());
+            residentialUnit.setSquareMeters(unitRequest.squareMeters());
+            residentialUnit.setCurrency(unitRequest.currency());
+            residentialUnit.setStatus(unitRequest.status());
+            residentialUnit.setUnitDetails(residentialUnitDetails);
+            return unitRepository.saveAndFlush(residentialUnit);
         }
-        return unitRepository.saveAndFlush(unit);
+        return new ResidentialUnit();
     }
 
     private ResidentialUnit createResidentialUnit(UnitRequest unitRequest) {

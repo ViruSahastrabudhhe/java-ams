@@ -1,18 +1,15 @@
 package com.dem_ams.controller;
 
-import com.dem_ams.domain.dto.UserModelResponse;
-import com.dem_ams.domain.model.CustomUserDetails;
-import com.dem_ams.domain.model.UserModel;
-import com.dem_ams.domain.model.assembler.UserModelAssembler;
-import com.dem_ams.repository.UserModelRepository;
+import com.dem_ams.dto.UserModelResponse;
+import com.dem_ams.model.CustomUserDetails;
+import com.dem_ams.model.UserModel;
+import com.dem_ams.assembler.UserModelAssembler;
 import com.dem_ams.service.UserModelService;
 import org.springframework.hateoas.EntityModel;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.Optional;
 
 @RequestMapping("/api/users")
 @RestController

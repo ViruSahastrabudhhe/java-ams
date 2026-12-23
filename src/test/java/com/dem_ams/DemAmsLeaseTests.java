@@ -1,10 +1,9 @@
 package com.dem_ams;
 
-import com.dem_ams.domain.dto.LeaseRequest;
-import com.dem_ams.domain.dto.LeaseResponse;
-import com.dem_ams.domain.model.enums.BillingType;
-import com.dem_ams.domain.model.Lease;
-import com.dem_ams.domain.model.enums.LeaseStatus;
+import com.dem_ams.dto.LeaseRequest;
+import com.dem_ams.dto.LeaseResponse;
+import com.dem_ams.enums.BillingType;
+import com.dem_ams.enums.LeaseStatus;
 import com.jayway.jsonpath.DocumentContext;
 import com.jayway.jsonpath.JsonPath;
 import net.minidev.json.JSONArray;

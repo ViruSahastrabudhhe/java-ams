@@ -1,19 +1,25 @@
 package com.dem_ams.service;
 
-import com.dem_ams.domain.exception.ResourceNotFoundException;
-import com.dem_ams.domain.model.CustomUserDetails;
-import com.dem_ams.domain.model.UserModel;
+import com.dem_ams.exception.ResourceNotFoundException;
+import com.dem_ams.model.*;
 import com.dem_ams.repository.UserModelRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
+@Transactional
 public class UserModelService {
     private final UserModelRepository userModelRepository;
+    private final PasswordEncoder encoder;
 
-    public UserModelService(UserModelRepository userModelRepository) {
+    // used by Admin for User Management twin
+    public UserModelService(
+            UserModelRepository userModelRepository,
+            PasswordEncoder encoder) {
         this.userModelRepository = userModelRepository;
+        this.encoder = encoder;
     }
 
     public UserModel getUserModelForUser(Long id, CustomUserDetails principal) {
@@ -25,7 +31,7 @@ public class UserModelService {
     }
 
     public UserModel getUserModelByUsername(String username) {
-        return userModelRepository.findByUsername(username).orElseThrow(() -> new ResourceNotFoundException("Could not find user with username", username));
+        return userModelRepository.findByUsername(username).orElseThrow(() -> new BadCredentialsException("Bad credentials."));
     }
 
     private UserModel getUserModelByUserId(Long userId) {
@@ -39,7 +45,8 @@ public class UserModelService {
     public void updateUserModel(UserModel userModelToUpdate, UserModel userModelRequest) {
         userModelToUpdate.setEmail(userModelRequest.getEmail());
         userModelToUpdate.setUsername(userModelRequest.getUsername());
-        userModelToUpdate.setPassword(userModelRequest.getPassword());
+        String hashedPassword = encoder.encode(userModelRequest.getPassword());
+        userModelToUpdate.setPassword(hashedPassword);
         userModelRepository.saveAndFlush(userModelToUpdate);
     }
 }

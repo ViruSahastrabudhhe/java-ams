@@ -1,17 +1,11 @@
 package com.dem_ams.task;
 
-import com.dem_ams.domain.model.Lease;
-import com.dem_ams.domain.model.enums.LeaseStatus;
 import com.dem_ams.repository.LeaseRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.Set;
-import java.util.stream.Collectors;
 
 @Component
 public class SweepExpiredLeaseStatuses {

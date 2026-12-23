@@ -1,6 +1,6 @@
 package com.dem_ams;
 
-import com.dem_ams.domain.model.UserModel;
+import com.dem_ams.model.UserModel;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureRestTestClient;

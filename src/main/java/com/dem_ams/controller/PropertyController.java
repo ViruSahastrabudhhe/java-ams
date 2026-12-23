@@ -1,10 +1,10 @@
 package com.dem_ams.controller;
 
-import com.dem_ams.domain.dto.PropertyRequest;
-import com.dem_ams.domain.dto.PropertyResponse;
-import com.dem_ams.domain.model.CustomUserDetails;
-import com.dem_ams.domain.model.Property;
-import com.dem_ams.domain.model.assembler.PropertyModelAssembler;
+import com.dem_ams.dto.PropertyRequest;
+import com.dem_ams.dto.PropertyResponse;
+import com.dem_ams.model.CustomUserDetails;
+import com.dem_ams.model.Property;
+import com.dem_ams.assembler.PropertyModelAssembler;
 import com.dem_ams.service.PropertyService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -38,6 +38,7 @@ public class PropertyController {
     /*
         TODO: what if a User has both TENANT and LANDLORD roles,
          how will they be able to view other properties in the listing website as a tenant?
+         no need for the listing website lmao, we should focus on being a PMS
      */
     @GetMapping("/{requestedId}")
     public ResponseEntity<EntityModel<PropertyResponse>> getPropertyById(

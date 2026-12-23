@@ -1,7 +1,10 @@
 package com.dem_ams;
 
-import com.dem_ams.domain.dto.PaymentResponse;
-import com.dem_ams.domain.model.*;
+import com.dem_ams.dto.PaymentResponse;
+import com.dem_ams.model.Invoice;
+import com.dem_ams.model.Payment;
+import com.dem_ams.model.TenantProfile;
+import com.dem_ams.model.UserModel;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

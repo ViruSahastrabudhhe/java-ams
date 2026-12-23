@@ -1,9 +1,9 @@
 package com.dem_ams;
 
-import com.dem_ams.domain.dto.ResidentialUnitDetails;
-import com.dem_ams.domain.dto.UnitRequest;
-import com.dem_ams.domain.model.enums.UnitStatus;
-import com.dem_ams.domain.model.enums.UnitType;
+import com.dem_ams.dto.ResidentialUnitDetails;
+import com.dem_ams.dto.UnitRequest;
+import com.dem_ams.enums.UnitStatus;
+import com.dem_ams.enums.UnitType;
 import com.jayway.jsonpath.DocumentContext;
 import com.jayway.jsonpath.JsonPath;
 import org.junit.jupiter.api.Test;
@@ -14,8 +14,6 @@ import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.client.EntityExchangeResult;
 import org.springframework.test.web.servlet.client.RestTestClient;
-
-import java.time.LocalDateTime;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -85,6 +83,24 @@ public class DemAmsResidentialUnitTests {
                 .uri("/api/units/73?type=residential")
                 .exchange()
                 .expectStatus().isNotFound();
+    }
+
+    @Test
+    void shouldReturnAListOfUnits() {
+        EntityExchangeResult<String> result = clientWithBasicAuth("admin", "password")
+                .get()
+                .uri("/api/units")
+                .exchange()
+                .expectStatus().isOk()
+                .expectBody(String.class)
+                .returnResult();
+
+//        DocumentContext documentContext = JsonPath.parse(result.getResponseBody());
+//        int page = documentContext.read("$.page.totalElements");
+//        assertThat(page).isEqualTo(4);
+//
+//        JSONArray ids = documentContext.read("$._embedded.propertyResponseList[*].id");
+//        assertThat(ids).containsExactlyInAnyOrder(60,61,62,63);
     }
 
     @Test

@@ -1,8 +1,8 @@
 package com.dem_ams.service;
 
-import com.dem_ams.domain.dto.PaymentRequest;
-import com.dem_ams.domain.exception.ResourceNotFoundException;
-import com.dem_ams.domain.model.*;
+import com.dem_ams.dto.PaymentRequest;
+import com.dem_ams.exception.ResourceNotFoundException;
+import com.dem_ams.model.*;
 import com.dem_ams.repository.InvoiceRepository;
 import com.dem_ams.repository.PaymentRepository;
 import com.dem_ams.repository.TenantProfileRepository;

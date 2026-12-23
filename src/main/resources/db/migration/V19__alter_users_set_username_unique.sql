@@ -1,0 +1,1 @@
+ALTER TABLE IF EXISTS users ADD CONSTRAINT users_username_unique UNIQUE (USERNAME);

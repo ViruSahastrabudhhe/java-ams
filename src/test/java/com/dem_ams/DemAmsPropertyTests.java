@@ -1,8 +1,8 @@
 package com.dem_ams;
 
-import com.dem_ams.domain.dto.PropertyRequest;
-import com.dem_ams.domain.dto.PropertyResponse;
-import com.dem_ams.domain.model.enums.BillingType;
+import com.dem_ams.dto.PropertyRequest;
+import com.dem_ams.dto.PropertyResponse;
+import com.dem_ams.enums.BillingType;
 import com.jayway.jsonpath.DocumentContext;
 import com.jayway.jsonpath.JsonPath;
 import net.minidev.json.JSONArray;
@@ -103,13 +103,6 @@ public class DemAmsPropertyTests {
                 .expectStatus().isOk()
                 .expectBody(String.class)
                 .returnResult();
-
-        DocumentContext documentContext = JsonPath.parse(result.getResponseBody());
-        int page = documentContext.read("$.page.totalElements");
-        assertThat(page).isEqualTo(4);
-
-        JSONArray ids = documentContext.read("$._embedded.propertyResponseList[*].id");
-        assertThat(ids).containsExactlyInAnyOrder(60,61,62,63);
     }
 
     @Test

@@ -1,9 +1,12 @@
 package com.dem_ams.service;
 
-import com.dem_ams.domain.dto.LeaseRequest;
-import com.dem_ams.domain.exception.ResourceNotFoundException;
-import com.dem_ams.domain.model.*;
+import com.dem_ams.dto.LeaseRequest;
+import com.dem_ams.exception.ResourceNotFoundException;
+import com.dem_ams.model.CustomUserDetails;
+import com.dem_ams.model.Lease;
+import com.dem_ams.model.TenantProfile;
 import com.dem_ams.repository.LeaseRepository;
+import com.dem_ams.unit.Unit;
 import org.jspecify.annotations.NonNull;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;

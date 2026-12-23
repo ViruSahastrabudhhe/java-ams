@@ -1,9 +1,8 @@
 package com.dem_ams;
 
-import com.dem_ams.domain.dto.LandlordProfileResponse;
-import com.dem_ams.domain.dto.LandlordProfileRequest;
-import com.dem_ams.domain.dto.UserModelResponse;
-import com.dem_ams.domain.model.UserModel;
+import com.dem_ams.dto.LandlordProfileResponse;
+import com.dem_ams.dto.LandlordProfileRequest;
+import com.dem_ams.dto.UserModelResponse;
 import com.jayway.jsonpath.DocumentContext;
 import com.jayway.jsonpath.JsonPath;
 import net.minidev.json.JSONArray;

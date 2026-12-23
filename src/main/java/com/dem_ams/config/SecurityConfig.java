@@ -1,9 +1,15 @@
 package com.dem_ams.config;
 
+import com.nimbusds.jose.jwk.JWK;
+import com.nimbusds.jose.jwk.JWKSet;
+import com.nimbusds.jose.jwk.RSAKey;
+import com.nimbusds.jose.jwk.source.ImmutableJWKSet;
+import com.nimbusds.jose.jwk.source.JWKSource;
+import com.nimbusds.jose.proc.SecurityContext;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Profile;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -12,11 +18,17 @@ import org.springframework.security.authentication.dao.DaoAuthenticationProvider
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.factory.PasswordEncoderFactories;
 import org.springframework.security.crypto.password.DelegatingPasswordEncoder;
 import org.springframework.security.crypto.password.NoOpPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.oauth2.jwt.*;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
+import org.springframework.security.oauth2.server.resource.authentication.JwtGrantedAuthoritiesConverter;
+import org.springframework.security.oauth2.server.resource.web.BearerTokenAuthenticationEntryPoint;
+import org.springframework.security.oauth2.server.resource.web.access.BearerTokenAccessDeniedHandler;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.logout.HttpStatusReturningLogoutSuccessHandler;
 import org.springframework.security.web.authentication.logout.SecurityContextLogoutHandler;
@@ -27,21 +39,20 @@ import java.util.Map;
 @Configuration
 public class SecurityConfig {
 
-    @Bean
-    public AuthenticationManager authenticationManager(
-            PasswordEncoder passwordEncoder) {
-        DaoAuthenticationProvider authenticationProvider = new DaoAuthenticationProvider(customUserDetailsService);
-        authenticationProvider.setPasswordEncoder(passwordEncoder);
-
-        return new ProviderManager(authenticationProvider);
-    }
+    @Value("${spring.security.oauth2.resourceserver.jwt.issuer-uri}")
+    String issuerUri;
 
     @Autowired
     CustomUserDetailsService customUserDetailsService;
 
     @Bean
-    SecurityContextLogoutHandler securityContextLogoutHandler() {
-        return new SecurityContextLogoutHandler();
+    JwtAuthenticationConverter jwtAuthenticationConverter() {
+        JwtGrantedAuthoritiesConverter grantedAuthoritiesConverter = new JwtGrantedAuthoritiesConverter();
+        grantedAuthoritiesConverter.setAuthoritiesClaimName("roles");
+
+        JwtAuthenticationConverter jwtAuthenticationConverter = new JwtAuthenticationConverter();
+        jwtAuthenticationConverter.setJwtGrantedAuthoritiesConverter(grantedAuthoritiesConverter);
+        return jwtAuthenticationConverter;
     }
 
     @Bean
@@ -56,25 +67,30 @@ public class SecurityConfig {
                     .requestMatchers("/api/tenants/me/**").hasRole("TENANT")
                     .requestMatchers("/api/tenants/**").hasAnyRole("ADMIN", "TENANT")
                     .requestMatchers("/api/users/**").authenticated()
+                    .requestMatchers("/api/addresses/**").authenticated()
                     .requestMatchers("/api/landlords/**").hasAnyRole("ADMIN", "LANDLORD")
                     // TODO: use hasAuthority for invoices instead
                     .requestMatchers("/api/invoices/**").hasAnyRole("ADMIN", "LANDLORD")
-                    .requestMatchers(HttpMethod.POST, "/api/properties/**").hasAuthority("properties:create")
+                    .requestMatchers(HttpMethod.POST, "/api/properties/**").hasRole("ADMIN")
                     .requestMatchers(HttpMethod.PUT, "/api/properties/**").hasAuthority("properties:update")
-                    .requestMatchers(HttpMethod.GET, "/api/properties/**").hasAuthority("properties:read")
+                    .requestMatchers(HttpMethod.GET, "/api/properties/**").hasAnyRole("ADMIN", "USER")
                     .requestMatchers(HttpMethod.DELETE, "/api/properties/**").hasAuthority("properties:delete")
                     .requestMatchers("/api/leases/**").hasAnyRole("ADMIN", "LANDLORD")
-                    .anyRequest().permitAll())
-                .httpBasic(Customizer.withDefaults())
-                .logout(logout -> logout
-                        .logoutUrl("/api/auth/logout")
-                        .invalidateHttpSession(true)
-                        .deleteCookies("JSESSIONID")
-                        .clearAuthentication(true)
-                        .logoutSuccessHandler(new HttpStatusReturningLogoutSuccessHandler(HttpStatus.NO_CONTENT))
+                    .anyRequest().authenticated())
+                .csrf(AbstractHttpConfigurer::disable)
+                .oauth2ResourceServer((oauth2) -> oauth2
+                        .jwt((jwt) -> jwt
+                                .jwtAuthenticationConverter(jwtAuthenticationConverter()))
                 )
-                .csrf(AbstractHttpConfigurer::disable);
+                .sessionManagement(session -> session
+                        .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+                );
         return http.build();
+    }
+
+    @Bean
+    public JwtDecoder jwtDecoder() {
+        return JwtDecoders.fromIssuerLocation(issuerUri);
     }
 
     @Bean
@@ -91,17 +107,4 @@ public class SecurityConfig {
                 new DelegatingPasswordEncoder(idForEncode, encoders);
         return passwordEncoder;
     }
-
-//    @Bean
-//    @Profile("test")
-//    PasswordEncoder passwordEncoderTest() {
-//        String idForEncode = "bcrypt";
-//        Map encoders = new HashMap<>();
-//        encoders.put(idForEncode, new BCryptPasswordEncoder());
-//        encoders.put("noop", NoOpPasswordEncoder.getInstance());
-//
-//        PasswordEncoder passwordEncoder =
-//                new DelegatingPasswordEncoder(idForEncode, encoders);
-//        return passwordEncoder;
-//    }
 }

@@ -137,3 +137,12 @@ INSERT INTO leases(ID, unit_id, tenant_profile_id, start_date, end_date, rent, d
 VALUES (42, 73, 13, '2026-08-01', '2027-05-01', 8000.00, 8000.00, 'MONTHLY', 'DRAFT', '2026-07-01T00:37:27.614');
 INSERT INTO leases(ID, unit_id, tenant_profile_id, start_date, end_date, rent, deposit, billing_type, status, created_at)
 VALUES (44, 70, 11, '2027-03-01', '2027-05-01', 4500.00, 4500.00, 'MONTHLY', 'DRAFT', '2026-05-01T00:37:27.614');
+
+INSERT INTO addresses(ID, country, address_line, city, province, zip_code, street, address_type, user_id, created_at)
+VALUES (120, 'Philippines', '1234 Brgy. Address Here', 'Pasig', 'Metro Manila', '4111', 'Kapiolani St.', 'HOME', 12, '2026-05-01T00:37:27.614');
+INSERT INTO addresses(ID, country, address_line, city, province, zip_code, street, address_type, user_id, created_at)
+VALUES (121, 'Philippines', '2314 Brgy. Here Address', 'Pila', 'Laguna', '4121', 'Kulimlim St.', 'HOME', 11, '2026-05-01T00:37:27.614');
+INSERT INTO addresses(ID, country, address_line, city, province, zip_code, street, address_type, user_id, created_at)
+VALUES (122, 'Philippines', '3124 Brgy. Poop Island', 'Sta Cruz', 'Laguna', '4121', 'Pogi St.', 'HOME', 13, '2026-05-01T00:37:27.614');
+INSERT INTO addresses(ID, country, address_line, city, province, zip_code, street, address_type, user_id, created_at)
+VALUES (123, 'Philippines', '1000 Brgy. Bahay', 'Los Banos', 'Cavite', '4112', 'Handsome St.', 'HOME', 12, '2026-05-01T00:37:27.614');
