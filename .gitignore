@@ -36,3 +36,6 @@ build/
 application.yaml
 application-test.yaml
 flyway.properties
+
+### Secrets ###
+.env

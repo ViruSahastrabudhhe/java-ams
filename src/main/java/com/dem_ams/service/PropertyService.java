@@ -1,5 +1,6 @@
 package com.dem_ams.service;
 
+import com.dem_ams.config.RoleFetcher;
 import com.dem_ams.dto.PropertyRequest;
 import com.dem_ams.exception.ResourceNotFoundException;
 import com.dem_ams.model.CustomUserDetails;
@@ -12,8 +13,10 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.stereotype.Service;
 
+import java.util.Collection;
 import java.util.Map;
 import java.util.logging.Logger;
 
@@ -25,6 +28,7 @@ public class PropertyService {
     private final PropertyRepository propertyRepository;
     private final UserModelRepository userModelRepository;
     private final LandlordProfileRepository landlordProfileRepository;
+    private final RoleFetcher roleFetcher;
     private static final Map<String, String> SORTABLE_FIELDS = Map.of(
             "propertyValueAsc", "propertyValue: ASC",
             "propertyValueDesc", "propertyValue: DESC",
@@ -35,17 +39,18 @@ public class PropertyService {
     public PropertyService(
             PropertyRepository propertyRepository,
             UserModelRepository userModelRepository,
-            LandlordProfileRepository landlordProfileRepository) {
+            LandlordProfileRepository landlordProfileRepository,
+            RoleFetcher roleFetcher) {
         this.propertyRepository = propertyRepository;
         this.userModelRepository = userModelRepository;
         this.landlordProfileRepository = landlordProfileRepository;
+        this.roleFetcher = roleFetcher;
     }
 
-    public Property getPropertyForUser(Long id, CustomUserDetails principal) {
-        if (principal.isLandlord()) {
-            return getPropertyByIdAndLandlordProfileUserId(id, principal.getUser().getId());
+    public Property getPropertyForUser(Long id, Jwt jwt) {
+        if (roleFetcher.hasRealmRole(jwt, "landlord")) {
+            return getPropertyByIdAndLandlordProfileUserId(id, jwt.getSubject());
         }
-
         return getPropertyById(id);
     }
 

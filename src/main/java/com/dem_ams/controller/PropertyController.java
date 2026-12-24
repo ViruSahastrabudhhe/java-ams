@@ -14,6 +14,7 @@ import org.springframework.hateoas.PagedModel;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.logging.Logger;
@@ -43,22 +44,23 @@ public class PropertyController {
     @GetMapping("/{requestedId}")
     public ResponseEntity<EntityModel<PropertyResponse>> getPropertyById(
             @PathVariable("requestedId") Long requestedId,
-            @AuthenticationPrincipal CustomUserDetails principal
+            @AuthenticationPrincipal Jwt jwt
     ) {
-        Property property = propertyService.getPropertyForUser(requestedId, principal);
+        String roles = jwt.
+        Property property = propertyService.getPropertyForUser(requestedId, jwt);
         return ResponseEntity.ok(assembler.toModel(PropertyResponse.from(property)));
     }
 
-    @GetMapping
-    public ResponseEntity<PagedModel<EntityModel<PropertyResponse>>> getAllProperties(
-            Pageable pageable,
-            PagedResourcesAssembler<PropertyResponse> pageAssembler,
-            @AuthenticationPrincipal CustomUserDetails principal
-    ) {
-        Page<Property> page = propertyService.getPropertiesForUser(pageable, principal);
-        Page<PropertyResponse> propertyResponsePage = page.map(PropertyResponse::from);
-        return ResponseEntity.ok(pageAssembler.toModel(propertyResponsePage));
-    }
+//    @GetMapping
+//    public ResponseEntity<PagedModel<EntityModel<PropertyResponse>>> getAllProperties(
+//            Pageable pageable,
+//            PagedResourcesAssembler<PropertyResponse> pageAssembler,
+//            @AuthenticationPrincipal Jwt jwt
+//    ) {
+//        Page<Property> page = propertyService.getPropertiesForUser(pageable, jwt);
+//        Page<PropertyResponse> propertyResponsePage = page.map(PropertyResponse::from);
+//        return ResponseEntity.ok(pageAssembler.toModel(propertyResponsePage));
+//    }
 
     @PostMapping
     public ResponseEntity<EntityModel<PropertyResponse>> createProperty(
@@ -69,24 +71,24 @@ public class PropertyController {
         return new ResponseEntity<>(assembler.toModel(PropertyResponse.from(property)), HttpStatus.CREATED);
     }
 
-    @PutMapping("/{requestedId}")
-    public ResponseEntity<EntityModel<PropertyResponse>> updateProperty(
-            @PathVariable("requestedId") Long requestedId,
-            @RequestBody PropertyRequest propertyRequest,
-            @AuthenticationPrincipal CustomUserDetails principal
-    ) {
-        Property property = propertyService.getPropertyForUser(requestedId, principal);
-        propertyService.updateProperty(property, propertyRequest);
-        return ResponseEntity.ok(assembler.toModel(PropertyResponse.from(property)));
-    }
-
-    @DeleteMapping("/{requestedId}")
-    public ResponseEntity<EntityModel<PropertyResponse>> deleteProperty(
-            @PathVariable("requestedId") Long requestedId,
-            @AuthenticationPrincipal CustomUserDetails principal
-    ) {
-        Property property = propertyService.getPropertyForUser(requestedId, principal);
-        propertyService.deletePropertyById(property.getId());
-        return ResponseEntity.noContent().build();
-    }
+//    @PutMapping("/{requestedId}")
+//    public ResponseEntity<EntityModel<PropertyResponse>> updateProperty(
+//            @PathVariable("requestedId") Long requestedId,
+//            @RequestBody PropertyRequest propertyRequest,
+//            @AuthenticationPrincipal CustomUserDetails principal
+//    ) {
+//        Property property = propertyService.getPropertyForUser(requestedId, principal);
+//        propertyService.updateProperty(property, propertyRequest);
+//        return ResponseEntity.ok(assembler.toModel(PropertyResponse.from(property)));
+//    }
+//
+//    @DeleteMapping("/{requestedId}")
+//    public ResponseEntity<EntityModel<PropertyResponse>> deleteProperty(
+//            @PathVariable("requestedId") Long requestedId,
+//            @AuthenticationPrincipal CustomUserDetails principal
+//    ) {
+//        Property property = propertyService.getPropertyForUser(requestedId, principal);
+//        propertyService.deletePropertyById(property.getId());
+//        return ResponseEntity.noContent().build();
+//    }
 }
