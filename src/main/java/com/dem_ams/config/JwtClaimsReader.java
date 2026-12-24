@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Map;
 
 @Component
-public class RoleFetcher {
+public class JwtClaimsReader {
     public boolean hasRealmRole(Jwt jwt, String role) {
         return getRealmRoles(jwt).contains(role);
     }
